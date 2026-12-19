@@ -1,0 +1,6 @@
+{
+  "title": "Máxima suma de subarreglo",
+  "timeLimitMs": 1000,
+  "memoryLimitMb": 256,
+  "checker": "token"
+}

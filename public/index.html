@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cp-judge</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="brand">cp<span>·</span>judge</div>
+  <div id="probMeta" class="meta"></div>
+  <div class="spacer"></div>
+  <label class="chk"><input type="checkbox" id="stopOnFail" checked> parar en el primer fallo</label>
+  <button id="btnRunCustom" class="btn ghost" title="Ctrl+Shift+Enter">Entrada propia</button>
+  <button id="btnSubmit" class="btn primary" title="Ctrl+Enter">Enviar</button>
+</header>
+
+<main class="grid">
+
+  <aside class="pane sidebar">
+    <div class="pane-head">
+      <span>Problemas</span>
+      <button id="btnReload" class="icon" title="Recargar desde disco">⟳</button>
+    </div>
+    <ul id="probList" class="prob-list"></ul>
+    <div class="hint">
+      Para agregar un problema, pedímelo en el chat de Claude Code:
+      escribo <code>problems/&lt;slug&gt;/</code> con el enunciado y los tests,
+      y después tocás ⟳.
+    </div>
+  </aside>
+
+  <section class="pane editor-pane">
+    <div class="pane-head">
+      <span>Solución · C++</span>
+      <span id="editorStatus" class="dim"></span>
+    </div>
+    <div id="editorHost"><textarea id="code" spellcheck="false"></textarea></div>
+  </section>
+
+  <section class="pane results-pane">
+    <div class="pane-head">
+      <span>Resultados</span>
+      <span id="verdictBadge"></span>
+      <span class="spacer"></span>
+      <span id="runSummary" class="dim"></span>
+    </div>
+    <div id="results" class="results">
+      <div class="empty">Elegí un problema y mandá tu solución.</div>
+    </div>
+  </section>
+
+  <section class="pane side-pane">
+    <div class="tabs">
+      <button class="tab active" data-tab="statement">Enunciado</button>
+      <button class="tab" data-tab="tests">Tests</button>
+      <button class="tab" data-tab="detail">Detalle</button>
+      <button class="tab" data-tab="custom">Entrada</button>
+    </div>
+    <div class="tab-body" id="tab-statement"><div class="empty">Sin problema seleccionado.</div></div>
+    <div class="tab-body hidden" id="tab-tests"><div class="empty">Sin problema seleccionado.</div></div>
+    <div class="tab-body hidden" id="tab-detail"><div class="empty">Tocá un test en Resultados para ver el diff.</div></div>
+    <div class="tab-body hidden" id="tab-custom">
+      <label class="lbl">stdin</label>
+      <textarea id="customInput" spellcheck="false" placeholder="pegá acá tu entrada y tocá Entrada propia"></textarea>
+      <label class="lbl">stdout</label>
+      <pre id="customOutput" class="io out"></pre>
+    </div>
+  </section>
+
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/clike/clike.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/edit/closebrackets.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/edit/matchbrackets.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>

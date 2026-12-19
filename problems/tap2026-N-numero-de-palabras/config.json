@@ -1,0 +1,6 @@
+{
+  "title": "TAP 2026 · N — Número de palabras",
+  "timeLimitMs": 2000,
+  "memoryLimitMb": 256,
+  "checker": "token"
+}
